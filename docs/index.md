@@ -1,17 +1,22 @@
-# finalproject
+# Recreational physical activity and BMI
 
-Instructions and template for projects for 2026 HSPH BST260
+For my BST260 project, I used the original CDC NHANES 2011–2012 files to
+ask how BMI differs between adults who report moderate or vigorous
+recreational activity and similar adults who report neither. I used full
+matching to make the groups more comparable, then checked whether the
+result changed when I used direct matching or filled in missing values
+for the family income-to-poverty ratio (PIR).
 
-Your project will be a working GitHub pages site that presents your
-interpretation of features of public health datasets.
+In the main complete-case analysis, the largest absolute standardized
+difference in the measured background variables fell from 0.556 before
+matching to 0.067 after matching. After matching, adults who reported
+recreational activity had a BMI that was 1.23 kg/m² lower on average.
+The difference stayed negative with direct matching and across the PIR
+fills, though its size varied. Since NHANES measured activity and BMI in
+the same survey cycle, this comparison cannot establish which came
+first.
 
-Please see
-[instructions](https://vjcitn.github.io/bst260project-template/articles/instructions.html)
-to set up the infrastructure for your project and to learn about
-available datasets
-
-Please see [project suggestion
-text](https://vjcitn.github.io/bst260project-template/articles/stubs.html)
-for some suggestions of how you might proceed with project work on
-selected datasets. More content will be added to this page in the near
-future.
+- [NHANES analysis: Recreational physical activity and
+  BMI](https://leo-zihan-z.github.io/finalproject/articles/nhanes.html)
+- [BST260 Final Project
+  Proposal](https://leo-zihan-z.github.io/finalproject/articles/proposal.html)

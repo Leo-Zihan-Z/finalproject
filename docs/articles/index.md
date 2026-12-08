@@ -2,7 +2,7 @@
 
 ### All vignettes
 
-- [Instructions for BST260 projects,
-  2026](https://Leo-Zihan-Z.github.io/finalproject/articles/instructions.md):
-- [Stubs for BST260 projects,
-  2026](https://Leo-Zihan-Z.github.io/finalproject/articles/stubs.md):
+- [Recreational physical activity and
+  BMI](https://Leo-Zihan-Z.github.io/finalproject/articles/nhanes.md):
+- [BST260 Final Project
+  Proposal](https://Leo-Zihan-Z.github.io/finalproject/articles/proposal.md):

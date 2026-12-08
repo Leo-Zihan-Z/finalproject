@@ -2,9 +2,9 @@ pandoc: 3.6.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
-  instructions: instructions.html
-  stubs: stubs.html
-last_built: 2026-11-17T03:41Z
+  nhanes: nhanes.html
+  proposal: proposal.html
+last_built: 2026-12-08T17:07Z
 urls:
   reference: https://Leo-Zihan-Z.github.io/finalproject/reference
   article: https://Leo-Zihan-Z.github.io/finalproject/articles
