@@ -34,3 +34,9 @@ For causal inference, I will consider differences across states, other policy ch
 ## Expected Deliverables
 
 I plan to produce two Quarto analysis vignettes: one using NHANES and one using RAND and CDC data, or CDC mortality data alone if needed. Each will include data sources, descriptive statistics, analysis methods, results, and limitations. I will publish the analyses through the `finalproject` R package and its pkgdown website.
+
+## References for the NHANES analysis
+
+- Johnson, C. L., Dohrmann, S. M., Burt, V. L., & Mohadjer, L. K. (2014). [National Health and Nutrition Examination Survey: Sample Design, 2011–2014](https://stacks.cdc.gov/view/cdc/22155). *Vital and Health Statistics*, Series 2, (162), 1–33.
+- Pedersen, A. B., Mikkelsen, E. M., Cronin-Fenton, D., Kristensen, N. R., Pham, T. M., Pedersen, L., & Petersen, I. (2017). [Missing data and multiple imputation in clinical epidemiological research](https://doi.org/10.2147/CLEP.S129785). *Clinical Epidemiology*, 9, 157–166.
+- Granger, E., Sergeant, J. C., & Lunt, M. (2019). [Avoiding pitfalls when combining multiple imputation and propensity scores](https://doi.org/10.1002/sim.8355). *Statistics in Medicine*, 38(26), 5120–5132.
