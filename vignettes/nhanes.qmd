@@ -1,23 +1,42 @@
 ---
-title: "Recreational physical activity and BMI"
+title: "Recreational Physical Activity, Body Mass Index, and Blood Pressure"
 author: "Leo Zhuang"
 format:
   html:
     toc: true
 execute:
+  echo: false
   warning: false
   message: false
 ---
 
-## Question and data
+## Abstract
 
-Among adults aged 20 and older in NHANES 2011–2012, how does BMI differ between people who report moderate or vigorous recreational activity and people with similar backgrounds who report neither? I want to get as close as these data allow to a causal comparison: how would BMI differ for the same adults if they engaged in recreational physical activity versus if they did not? I use full matching to make the groups more comparable. I also use this comparison to explore a feature of NHANES itself: whether missing information on family resources changes who I can compare and how large a BMI difference I estimate.
+We examined recreational physical activity, body mass index (BMI), and systolic blood pressure (SBP) among 5,319 adults in the 2011–2012 National Health and Nutrition Examination Survey (NHANES). Before imputation, adults reporting recreational activity had a mean BMI 1.23 kg/m² lower than their matched inactive comparison group. We imputed the family income-to-poverty ratio (PIR), defined as family income divided by the applicable federal poverty guideline. After re-matching, active adults still had lower mean BMI in all 12 completed datasets, with differences of −1.07 to −0.73 kg/m² (mean −0.95). After adjustment for measured characteristics, active adults had a mean SBP 0.18 mm Hg lower than inactive adults (95% confidence interval for active minus inactive, −1.04 to +0.68 mm Hg). Exploratory spline models suggested that the BMI–SBP relationship varied by activity group.
 
-I join three public CDC files by respondent ID. I count a yes to either recreational activity question as active and require a no to both to count someone as inactive. BMI is measured at the exam. The source files cover [demographics](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/DEMO_G.htm), [body measures](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/BMX_G.htm), and [physical activity](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/PAQ_G.htm).
+## Research question, data, and study population
+
+We ask whether adults who report recreational physical activity have a lower BMI than adults with similar demographic and socioeconomic characteristics who report neither moderate nor vigorous recreational activity. The motivating causal question is how BMI would differ for the same adults under alternative activity histories. We use matching to bring the comparison closer to that question. We then examine whether the BMI gap persists after filling in missing income information and whether BMI helps account for differences in measured blood pressure.
+
+We link the original public Centers for Disease Control and Prevention (CDC) [demographics](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/DEMO_G.htm), [body measures](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/BMX_G.htm), and [physical activity](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/PAQ_G.htm) files by participant ID. The analysis includes adults aged 20 or older with positive examination weights. BMI is measured at the examination and expressed in kg/m². We refer to participants reporting moderate or vigorous recreational activity as active and those reporting neither as inactive.
+
+Family resources enter the comparison through PIR (CDC variable `INDFMPIR`):
+
+```{=html}
+<div id="pir-definition" role="math" aria-label="PIR equals family income divided by the applicable federal poverty guideline" style="display:flex;align-items:center;justify-content:center;gap:.5em;margin:1em 0;font-family:inherit;font-size:1em;font-style:normal;line-height:1.4;">
+  <span>PIR =</span>
+  <span style="display:inline-grid;text-align:center;">
+    <span style="padding:0 .45em .15em;border-bottom:1px solid currentColor;">family income</span>
+    <span style="padding:.15em .45em 0;">applicable federal poverty guideline</span>
+  </span>
+</div>
+```
+
+A value of 1 means that family income was at the guideline, and a value of 2 means that it was twice the guideline. NHANES records values of 5 or higher as 5.
 
 ```{r}
 #| label: setup
-pkgs <- c("haven", "optmatch", "mgcv", "ranger", "knitr", "ggplot2")
+pkgs <- c("haven", "optmatch", "mgcv", "ranger", "knitr", "ggplot2", "survey")
 missing_pkgs <- pkgs[!vapply(pkgs, requireNamespace, logical(1), quietly = TRUE)]
 if (length(missing_pkgs)) {
   stop("Install the missing packages: ", paste(missing_pkgs, collapse = ", "))
@@ -66,17 +85,36 @@ table_out(data.frame(Variable = vars, Missing = colSums(is.na(adult[vars])),
   Percent = 100 * colMeans(is.na(adult[vars]))))
 ```
 
-I start with 5,319 adults with positive examination weights. PIR has the most missing values, with 451 adults (8.5%), followed by BMI with 82. Education and birthplace have four and five missing values, respectively. Some adults are missing more than one field. I begin with the 4,798 complete cases so I can see how much matching improves comparability before I deal with missing PIR.
+Of the 5,319 eligible adults, 451 (8.48%) were missing PIR, 82 (1.54%) were missing BMI, five were missing birthplace, and four were missing education. PIR had the most missing values and was the only variable missing for more than 5% of participants.
 
-## 1. Full matching
+## 1. Full matching before imputation
 
-A direct BMI comparison would mix differences in activity with differences in who reports being active. In these data, adults who reported recreational activity were younger and had higher income relative to the poverty line. Family resources may affect both access to recreational activity and other factors related to BMI. That is why I pay particular attention to PIR when I assess whether the groups are comparable.
+### Methods
 
-I estimate the probability that someone reports activity given their age, sex, race/ethnicity, education, birthplace, and PIR. I fit this propensity score with logistic regression using the two-year examination weights. Natural splines let the relationships with age and PIR bend. I allow a match only within the same sex and race/ethnicity and only if the logit scores are within 0.2 weighted standard deviations of each other.
+We begin with the 4,798 adults with complete data on the outcome and matching variables (2,417 active and 2,381 inactive). In this sample, active adults were younger and had higher incomes relative to the poverty guideline. Matching lets us compare adults with similar measured backgrounds before extending the analysis to adults with missing PIR.
 
-Full matching can pair one active adult with several inactive adults, or the reverse. This lets me keep adults who have a suitable match even where one group has fewer people than the other. Both versions use the same propensity score. In the second version, I add 0.05 times the absolute PIR difference to the absolute logit-score difference. Two people with similar scores can still have very different PIR, so this extra term gives the algorithm a reason to choose people with similar PIR.
+Let $A_i=1$ denote reported recreational activity and let $L_i$ contain age, sex, race/ethnicity, education, birthplace, and PIR. The propensity score is $e(L_i)=\Pr(A_i=1\mid L_i)$. We estimate it by examination-weighted logistic regression:
 
-I keep the original exam weights for the active adults. Within each matched set, I adjust the inactive adults' weights so that both groups have the same total weight. Then I compare the two weighted mean BMIs. The weights change, not anyone's BMI.
+$$
+\widehat{\eta}_i = \operatorname{logit}\{\widehat e(L_i)\}
+= \widehat{\beta}_0 + \widehat f_1(\mathrm{age}_i)
++ \widehat f_2(\mathrm{PIR}_i) + Z_i^\mathsf{T}\widehat{\gamma},
+$$
+
+where the $f$ terms are natural splines and $Z_i$ encodes sex, race/ethnicity, education, and birthplace. We only match adults of the same sex and race/ethnicity whose estimated logit scores differ by at most 0.2 examination-weighted standard deviations.
+
+Full matching forms sets with one active adult and one or more inactive adults, or the reverse. For an eligible active–inactive pair $(i,j)$, we compare the propensity-score distance and the distance with a PIR term:
+
+$$
+d_{\mathrm{PS}}(i,j) = |\widehat{\eta}_i-\widehat{\eta}_j|,
+\qquad
+d_{\mathrm{PS+PIR}}(i,j) = d_{\mathrm{PS}}(i,j)
+    + 0.05|\mathrm{PIR}_i-\mathrm{PIR}_j|.
+$$
+
+The second distance favors adults with similar family resources even when their propensity scores are already close. We keep the examination weights for active adults and rescale the inactive weights within each matched set to the same total. The main outcome is the weighted mean BMI in active adults minus the weighted mean BMI in their matched inactive comparison group. We assess balance using standardized mean differences (SMDs), which express group differences relative to pre-match variability. We report the effective sample size (ESS) to show how concentrated the weights are.
+
+### Results
 
 ```{r}
 #| label: full-matching
@@ -235,29 +273,15 @@ ggplot(rbind(pb, pa), aes(abs(value), reorder(covariate, abs(value), function(z)
   theme_minimal()
 ```
 
-The absolute SMDs in @fig-matching show how much of each difference remains on the same scale before and after matching. I use the same pre-match standard deviation both times. The 0.1 line is a rough guide. With the logit score alone, the absolute SMD for PIR was still 0.106. Adding the PIR distance brought it to 0.020 and lowered the largest absolute SMD from 0.106 to 0.067. Both versions kept the same people. The matched BMI difference went from −1.59 to −1.23 kg/m².
+The largest absolute SMD fell from 0.556 before matching to 0.106 with the propensity-score distance alone and to 0.067 when the distance also included PIR (@fig-matching). Adding PIR reduced its absolute SMD from 0.106 to 0.020 without changing which adults were retained. The matched BMI difference was −1.59 kg/m² with the propensity-score distance alone and −1.23 kg/m² with the added PIR distance.
 
-I carry the second version forward because it improved PIR balance and lowered the largest difference. The 2,381 retained inactive adults had a weight-based effective sample size (ESS) of about 345. Some controls therefore contribute much more to the comparison than others, even though the groups are more similar on the measured variables. I look at balance and weight concentration together.
+We carry forward the second specification because it improved balance without reducing retention. The 2,381 matched inactive adults had a weight-based ESS of about 345, reflecting concentration of the comparison weights.
 
-Matching brings the comparison closer to the causal question by giving the retained active adults a comparison group with similar measured characteristics. It cannot do what a randomized study would. Activity and BMI were recorded in the same NHANES cycle, so I cannot tell which came first or rule out unmeasured confounding. I report a point estimate for the active adults retained after matching. A confidence interval that accounts for the survey design would require a separate analysis.
 
-### Sensitivity to matching without propensity scores
 
-Does the BMI comparison depend on using a propensity score? I kept the same complete cases and required exact agreement on sex and race/ethnicity as before. Instead of using a propensity score, I matched directly on age, PIR, education, and birthplace. I measured age and PIR differences in weighted standard deviation units and added one for each mismatch in education or birthplace. I also tried ruling out pairs more than half a standard deviation apart on either age or PIR.
+## 2A. Predicting missing PIR
 
-```{r}
-#| label: direct-matching
-direct <- run_match(adult, lambdas = c(0, .5), direct = TRUE)
-compare <- rbind(m$summary[2, ], direct$summary)
-table_out(show_match(compare)[, c("Distance", "Active retained", "Inactive retained",
-  "Inactive ESS", "Largest |SMD| after", "PIR SMD after", "BMI difference")])
-```
-
-Direct matching without the extra limits kept all 2,417 active adults and reduced the largest absolute SMD from 0.067 to 0.049. The BMI difference was −1.36 kg/m², compared with −1.23 for the propensity-score match. Adding limits to age and PIR improved age balance but made education less balanced, raising the largest absolute SMD to 0.097. The BMI difference stayed negative in all three comparisons. I retain the original match as the main analysis and use direct matching to check that the result does not depend on using a propensity score.
-
-## 2. Missing PIR and the BMI comparison
-
-PIR was missing for 451 of 5,319 adults (8.48%). This was the highest missing rate among the variables in the analysis and was well above 5%. Rather than leave all these adults out, I ask whether I can fill in PIR and whether bringing them back changes the BMI comparison. To understand who the complete-case analysis leaves out, I compare adults with and without reported PIR, following [Pedersen et al.](https://doi.org/10.2147/CLEP.S129785) and Erin Lake's *Missing Data: Mechanisms and Methods* (BST220 Topic 13).
+Because PIR was missing for 8.48% of eligible adults, we compared regression and machine-learning models for predicting it. The goal was to recover a covariate needed for matching. We used adults with known PIR to compare predictions against recorded values, then used the selected models to fill in missing PIR before re-matching.
 
 ```{r}
 #| label: pir-missingness
@@ -271,15 +295,13 @@ missing_profile <- do.call(rbind, lapply(split(adult, is.na(adult$pir)), functio
 table_out(missing_profile)
 ```
 
-Adults with missing PIR were older on average (50.5 versus 47.1 years), and fewer reported recreational activity (39% versus 56%) in the weighted summaries. About 53% of adults with missing PIR still had a broad annual family-income bracket in the weighted summary. CDC does not calculate PIR from that coarse bracket alone, but the bracket still gives me some information about family resources. These patterns suggest that filling PIR could change the mix of people available for matching. They also give me a reason to compare prediction with and without a bracket. Even among people with similar observed characteristics, missingness could still depend on the unreported income.
+In the examination-weighted summaries, adults with missing PIR were older (50.5 versus 47.1 years) and less often reported recreational activity (39% versus 56%). About 53% still had a broad annual family-income bracket, giving us partial income information for many adults whose PIR was missing.
 
-### Predicting PIR accurately via model selection
+### Model selection and prediction accuracy
 
-I set aside about 20% of adults with observed PIR and compare the models on the same five-fold splits of the remaining data. I use ten-fold cross-validation to see whether the ranking changes. My main measure is weighted mean absolute error (MAE), the average size of a prediction error in PIR units. I also report root mean squared error and signed error, defined as predicted minus observed.
+We compare linear regression, natural-spline regression, a generalized additive model (GAM), and random forest (RF). The spline regression allows nonlinear associations for age and BMI, the GAM estimates the amount of smoothing, and the RF can capture interactions. Within each income setting, all four models use the same predictors and data splits. The income settings are no bracket used, a reported bracket below $20,000, and a reported bracket of $20,000 or more. The first setting pools eligible participants regardless of bracket.
 
-I fit separate models within each known broad income bracket and also test a model without bracket information. The evaluation populations overlap because the analysis without brackets uses all eligible adults with observed PIR. I use available information such as family size, household size, BMI, and activity to predict PIR. The holdout checks accuracy where PIR was reported. Accuracy for people who did not report PIR is still uncertain.
-
-I compare four models on the same splits. Linear regression is the baseline. A natural spline with four degrees of freedom for each of age and BMI allows these relationships to bend, while a generalized additive model (GAM) estimates the amount of smoothing from the training data. Random forest can capture interactions without specifying them in advance. All four use the same predictors within each prediction setting.
+We reserve about 20% of the observed PIR values for testing. On the remaining data we select the model with the lowest examination-weighted mean absolute error (MAE) in five-fold cross-validation, which predicts each fold from models fitted on the other four. Ten-fold cross-validation provides a sensitivity check. We use the independent test set to report MAE in PIR units, root mean squared error (RMSE), which emphasizes larger errors, and mean signed error (predicted minus observed).
 
 ```{r}
 #| label: pir-validation
@@ -373,11 +395,11 @@ table_out(arena[c("Income information", "Method", "CV MAE (5-fold)",
   "CV MAE (10-fold)", "Test N", "Test MAE", "Test RMSE", "Test bias", "Selected")])
 ```
 
-By five-fold MAE, the selected models were `r validation$unknown$best` without a bracket, `r validation$below20k$best` below $20,000, and `r validation$atleast20k$best` at $20,000 or more. I keep this selection rule rather than switching models after seeing the test results. More importantly, predicting reported PIR well is not the same as preserving the BMI comparison. What matters for the main question is whether the comparison changes when adults with imputed PIR are included.
+The selected models were `r validation$unknown$best` without a bracket, `r validation$below20k$best` below $20,000, and `r validation$atleast20k$best` at $20,000 or more.
 
-### Re-matching after filling the value gap
+## 2B. Full matching after PIR imputation
 
-A single predicted PIR can make an uncertain value look known. Instead, I use the model selected in each setting to find ten observed donors with similar predicted PIR and randomly draw one of their reported values. I restrict donors to the same broad income bracket when it is known. I fill in PIR first. Then, in each of the 12 completed datasets, I re-estimate the propensity scores and match again from scratch using the same rules. This lets me see how much the BMI difference varies across plausible fills. As a separate check, I compare what happens if I use a single prediction from each of the four models.
+We generated 12 datasets with PIR imputed. For each adult with missing PIR, we drew a recorded PIR from one of the ten adults with the closest predicted values, restricting the donors to the same income bracket when one was available. In each dataset we re-estimated propensity scores and repeated the primary full-matching procedure from Part 1. We also checked whether the result changed when filling missing PIR with a single prediction from each candidate model.
 
 ```{r}
 #| label: downstream-matching
@@ -420,23 +442,201 @@ table_out(data.frame(Metric = names(draw_metrics), Mean = sapply(draw_metrics, m
   Minimum = sapply(draw_metrics, min), Maximum = sapply(draw_metrics, max)))
 ```
 
-Filling PIR increased the number of adults eligible for matching from `r format(m$summary$complete_n[2], big.mark = ",")` to `r format(draw_fit$complete_n[1], big.mark = ",")`. The complete-case estimate was `r sprintf("%.2f", m$summary$bmi_matched[2])` kg/m² (active minus inactive). Across the four single-prediction fits, estimates ranged from `r sprintf("%.2f", min(fits$bmi_matched))` to `r sprintf("%.2f", max(fits$bmi_matched))` kg/m². Across the 12 donor fills, the estimate averaged `r sprintf("%.2f", mean(draw_fit$bmi_matched))` kg/m² and ranged from `r sprintf("%.2f", min(draw_fit$bmi_matched))` to `r sprintf("%.2f", max(draw_fit$bmi_matched))`. This range describes variation across fills, not a confidence interval.
+Imputing PIR increased the number of adults eligible for matching from `r format(m$summary$complete_n[2], big.mark = ",")` to `r format(draw_fit$complete_n[1], big.mark = ",")`. Active adults still had lower mean BMI in all 12 donor-filled datasets. The active-minus-inactive difference averaged `r sprintf("%.2f", mean(draw_fit$bmi_matched))` kg/m² (range across fills, `r sprintf("%.2f", min(draw_fit$bmi_matched))` to `r sprintf("%.2f", max(draw_fit$bmi_matched))`), compared with `r sprintf("%.2f", m$summary$bmi_matched[2])` kg/m² before imputation. The gap therefore narrowed by `r sprintf("%.2f", mean(draw_fit$bmi_matched) - m$summary$bmi_matched[2])` kg/m² on average. The comparison changed in magnitude because the analysis now included more adults and could form different matched sets. Single-prediction fills also yielded negative differences, ranging from `r sprintf("%.2f", min(fits$bmi_matched))` to `r sprintf("%.2f", max(fits$bmi_matched))` kg/m².
 
-The BMI difference remained negative across the completed datasets, but its size depended on how I handled missing PIR. Filling PIR changes both who can enter the comparison and how some adults are matched. I therefore put more weight on the direction that persists across these choices than on any single estimate of its size.
+## 3. Extending the analysis to systolic blood pressure
+
+The lower matched BMI among active adults raised a question: does BMI help account for the activity–SBP difference? We first compare the activity groups before and after including BMI in the SBP model. We then check whether the two groups have a similar BMI–SBP relationship, as the first analysis assumes.
+
+### Blood pressure and analysis sample
+
+We link the CDC [blood pressure examination](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/BPX_G.htm) and [blood pressure questionnaire](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/BPQ_G.htm) by participant ID. Following the [NHANES examination manual](https://wwwn.cdc.gov/nchs/data/nhanes/public/2009/manuals/physician.pdf#page=77), we average the readings after the first available measurement, or use the single measurement if only one is available. SBP is measured in mm Hg. The SBP regressions use the same set of adults with complete covariates, activity, BMI, and SBP.
+
+The primary analysis uses measured SBP under participants' observed medication use. We repeat the comparison among adults classified as not currently taking prescription medication for high blood pressure, based on their responses or the questionnaire's documented skip rules.
+
+```{r}
+#| label: sbp-sample
+bp <- read_cdc("BPX_G")
+bpq <- read_cdc("BPQ_G")
+readings <- bp[match(adult$id, bp$SEQN), paste0("BPXSY", 1:4)]
+adult$sbp <- apply(readings, 1, function(z) {
+  z <- z[is.finite(z)]
+  if (!length(z)) return(NA_real_)
+  if (length(z) > 1) z <- z[-1]
+  mean(z)
+})
+q <- bpq[match(adult$id, bpq$SEQN), ]
+adult$bp_rx <- ifelse(q$BPQ050A %in% 1, "Yes",
+  ifelse(q$BPQ050A %in% 2 | q$BPQ020 %in% 2 | q$BPQ040A %in% 2,
+         "No", "Unknown"))
+adult$sbp_complete <- complete.cases(adult[c(match_cols, "sbp")])
+mec <- d[!is.na(d$WTMEC2YR) & d$WTMEC2YR > 0, ]
+bp_data <- adult[match(mec$SEQN, adult$id), ]
+bp_data$psu <- mec$SDMVPSU
+bp_data$stratum <- mec$SDMVSTRA
+bp_data$w <- mec$WTMEC2YR
+bp_data$in_sbp <- bp_data$sbp_complete %in% TRUE
+bp_data$known_no_rx <- bp_data$bp_rx %in% "No"
+bp_design <- survey::svydesign(ids = ~psu, strata = ~stratum, weights = ~w,
+                               data = bp_data, nest = TRUE)
+bp_rep <- survey::as.svrepdesign(bp_design, type = "JKn", mse = TRUE)
+sbp_design <- subset(bp_design, in_sbp)
+sbp_dat <- sbp_design$variables
+sbp_n <- nrow(sbp_dat)
+stopifnot(sbp_n > 0, length(unique(sbp_dat$active)) == 2L)
+table_out(do.call(rbind, lapply(split(adult, adult$active), function(z) {
+  in_sbp <- z$sbp_complete
+  data.frame(Group = if (z$active[1] == 1) "Active" else "Inactive",
+    Eligible = nrow(z), `Recorded SBP` = sum(!is.na(z$sbp)),
+    `Analysis sample` = sum(in_sbp), `Medication reported` = sum(in_sbp & z$bp_rx == "Yes"),
+    `Medication status unknown` = sum(in_sbp & z$bp_rx == "Unknown"),
+    check.names = FALSE)
+})))
+```
+
+### How much does the activity–SBP difference change after including BMI?
+
+We fit three survey-weighted regressions, adjusting for age, sex, race/ethnicity, education, birthplace, and PIR. Let $a$ be the adjusted activity–BMI difference, and let $b$ be the adjusted SBP difference per BMI unit in the model that also includes activity. The linear models describe the activity–SBP difference without BMI ($c$) as the sum of the difference with BMI ($c'$) and the BMI-related component ($ab$): $c=c'+ab$. All three regressions use the same adults and covariates. We use a stratified jackknife that refits all three models after dropping one primary sampling unit at a time to obtain confidence intervals.
+
+```{r}
+#| label: sbp-decomposition
+f_a <- bmi ~ active + splines::ns(age, df = 3) + sex + race + edu + born + pir
+f_c <- update(f_a, sbp ~ .)
+f_b <- update(f_c, . ~ . + bmi)
+decomposition <- function(rep_w, data) {
+  data$rep_weight <- rep_w
+  a <- unname(coef(lm(f_a, data = data, weights = rep_weight))[["active"]])
+  c_all <- unname(coef(lm(f_c, data = data, weights = rep_weight))[["active"]])
+  fit <- coef(lm(f_b, data = data, weights = rep_weight))
+  c_adj <- unname(fit[["active"]])
+  ab <- a * unname(fit[["bmi"]])
+  c(overall = c_all, remaining = c_adj, component = ab)
+}
+decomp_row <- function(des, label) {
+  fit <- survey::withReplicates(des, decomposition)
+  est <- as.numeric(fit)
+  se <- sqrt(diag(vcov(fit)))
+  stopifnot(all(is.finite(est)), abs(est[1] - est[2] - est[3]) < 1e-6,
+            all(is.finite(se)), all(se > 0))
+  q95 <- qt(.975, survey::degf(des))
+  data.frame(Sample = label, N = nrow(des$variables),
+    Contrast = c("Activity without BMI", "Activity with BMI", "BMI component"),
+    Estimate = est, `95% CI lower` = est - q95 * se, `95% CI upper` = est + q95 * se,
+    check.names = FALSE)
+}
+bp_primary <- decomp_row(subset(bp_rep, in_sbp), "Primary")
+bp_no_rx <- decomp_row(subset(bp_rep, in_sbp & known_no_rx), "No medication reported")
+fmt_sbp <- function(z) sprintf("%+.2f", z)
+table_out(rbind(bp_primary, bp_no_rx), 2)
+```
+
+Among `r format(sbp_n, big.mark = ",")` adults, the adjusted active-minus-inactive mean SBP difference was `r fmt_sbp(bp_primary$Estimate[1])` mm Hg (95% CI `r fmt_sbp(bp_primary[[5]][1])` to `r fmt_sbp(bp_primary[[6]][1])`). After including BMI it was `r fmt_sbp(bp_primary$Estimate[2])` mm Hg, giving a BMI-related component of `r fmt_sbp(bp_primary$Estimate[3])` mm Hg. The interval for the overall difference includes both lower and higher mean SBP in active adults. The overall difference was also uncertain in the sample classified as not taking blood pressure medication.
+
+### Does the BMI–SBP relationship differ by activity status?
+
+The preceding calculation uses the same change in SBP per BMI unit for both groups and across the BMI range. We check this by fitting natural splines within the shared BMI range, defined by the intersection of each group's central 95% of observed BMI values. For each BMI value, we average the predictions for both activity groups over the same examination-weighted distribution of covariates.
+
+We compare three models: a shared curve, a shared shape with different levels, and separate shapes using activity-by-spline interactions. A joint Wald test evaluates whether the gap between groups varies with BMI. We also test for curvature under the common-shape model. The tests and pointwise confidence intervals use survey design degrees of freedom (the number of primary sampling units minus the number of strata).
+
+```{r}
+#| label: sbp-curve-models
+bmi_limits <- vapply(split(sbp_dat$bmi, sbp_dat$active), quantile,
+                     numeric(2), probs = c(.025, .975), names = FALSE)
+bmi_lo <- max(bmi_limits[1, ])
+bmi_hi <- min(bmi_limits[2, ])
+stopifnot(bmi_lo < bmi_hi)
+curve_design <- subset(sbp_design, bmi >= bmi_lo & bmi <= bmi_hi)
+curve_dat <- curve_design$variables
+bmi_ref <- mean(c(bmi_lo, bmi_hi))
+basis <- splines::ns(curve_dat$bmi, df = 3)
+center_basis <- function(z) {
+  m <- sweep(predict(basis, z), 2, as.numeric(predict(basis, bmi_ref)))
+  colnames(m) <- c("s1", "s2", "s3")
+  as.data.frame(m)
+}
+curve_design$variables <- cbind(curve_dat, center_basis(curve_dat$bmi))
+f0 <- sbp ~ s1 + s2 + s3 + splines::ns(age, df = 3) + sex + race + edu + born + pir
+f1 <- update(f0, . ~ . + active)
+f2 <- update(f1, . ~ . + active:(s1 + s2 + s3))
+curve_common <- survey::svyglm(f0, curve_design)
+curve_level <- survey::svyglm(f1, curve_design)
+curve_shape <- survey::svyglm(f2, curve_design)
+curve_df <- survey::degf(curve_design)
+p_level <- survey::regTermTest(curve_level, ~active, df = curve_df)$p
+p_shape <- survey::regTermTest(curve_shape, ~active:s1 + active:s2 + active:s3, df = curve_df)$p
+f_linear_bmi <- update(f1, . ~ . - s1 + bmi)
+curve_nl <- survey::svyglm(f_linear_bmi, curve_design)
+p_nl <- survey::regTermTest(curve_nl, ~s2 + s3, df = curve_df)$p
+stopifnot(all(is.finite(c(p_level, p_shape, p_nl))), curve_df > 0)
+table_out(data.frame(Comparison = c("Constant activity-group shift", "Different curve shapes",
+                                     "Curvature assuming a common shape"),
+                     `P value` = c(p_level, p_shape, p_nl), check.names = FALSE))
+```
+
+```{r}
+#| label: fig-sbp-activity
+#| fig-cap: "Adjusted mean systolic blood pressure across the shared BMI range. Ribbons are pointwise 95% confidence intervals conditional on the standardization sample."
+std_curve <- function(fit) {
+  cf <- coef(fit)
+  vv <- vcov(fit)
+  tt <- delete.response(terms(fit))
+  crit <- qt(.975, curve_df)
+  grid <- expand.grid(bmi = seq(bmi_lo, bmi_hi, length.out = 60), active = 0:1)
+  res <- lapply(seq_len(nrow(grid)), function(i) {
+    nd <- curve_design$variables
+    nd$active <- grid$active[i]
+    s <- center_basis(grid$bmi[i])
+    for (nm in names(s)) nd[[nm]] <- s[[nm]]
+    mm <- model.matrix(tt, nd, contrasts.arg = fit$contrasts)[, names(cf), drop = FALSE]
+    m <- colSums(mm * nd$w) / sum(nd$w)
+    mu <- sum(m * cf)
+    se <- sqrt(drop(m %*% vv %*% m))
+    c(mean = mu, lo = mu - crit * se, hi = mu + crit * se)
+  })
+  cbind(grid, as.data.frame(do.call(rbind, res)))
+}
+bp_curve <- std_curve(curve_shape)
+bp_curve$group <- factor(bp_curve$active, 0:1, c("Inactive", "Active"))
+ggplot(bp_curve, aes(bmi, mean, colour = group, fill = group)) +
+  geom_ribbon(aes(ymin = lo, ymax = hi), alpha = .13, colour = NA) +
+  geom_line(linewidth = 1) +
+  labs(x = "Body mass index (kg/m²)", y = "Adjusted mean SBP (mm Hg)",
+       colour = NULL, fill = NULL) +
+  theme_minimal()
+```
+
+Among `r format(nrow(curve_dat), big.mark = ",")` adults in the shared BMI range (`r sprintf("%.1f–%.1f", bmi_lo, bmi_hi)` kg/m²), the group difference varied with BMI in the fitted curves (@fig-sbp-activity; joint interaction `r paste0("P = ", format.pval(p_shape, digits = 2, eps = .001))`). In contrast, there was little evidence of curvature under the common-shape model (`r paste0("P = ", format.pval(p_nl, digits = 2, eps = .001))`). This exploratory comparison suggests that one common SBP difference per BMI unit may miss variation between the activity groups.
+
+## Discussion
+
+Active adults had lower mean BMI than matched inactive adults before and after PIR imputation. Including adults with missing PIR narrowed the gap while preserving its direction across all 12 fills. For SBP, the overall adjusted activity-group difference was uncertain, and the curve analysis suggested that the association with BMI may differ by activity group. These results show where the activity–BMI finding carries over and where a single summary is less informative. NHANES measured activity, BMI, and SBP within the same survey cycle, so the blood pressure analysis describes associations consistent with several possible pathways rather than establishing causal mediation.
+
+## Appendix: Direct matching sensitivity
+
+As a sensitivity check, we matched complete cases directly on age, PIR, education, and birthplace, with exact agreement on sex and race/ethnicity. We measured age and PIR differences in weighted standard deviation units and added one for each mismatch in education or birthplace. We also tested pairwise limits of half a standard deviation for age and PIR.
+
+```{r}
+#| label: direct-matching
+direct <- run_match(adult, lambdas = c(0, .5), direct = TRUE)
+compare <- rbind(m$summary[2, ], direct$summary)
+table_out(show_match(compare)[, c("Distance", "Active retained", "Inactive retained",
+  "Inactive ESS", "Largest |SMD| after", "PIR SMD after", "BMI difference")])
+```
+
+Direct matching without the additional pairwise limits retained all 2,417 active adults and yielded a BMI contrast of −1.36 kg/m², compared with −1.23 kg/m² for the main propensity-score specification. Maximum absolute SMD was 0.049, compared with 0.067 in the main analysis. Restricting pairwise differences in age and PIR improved age balance but worsened education balance, increasing the maximum absolute SMD to 0.097. The contrast remained negative under each design.
 
 ## References and reproducibility
 
-The code downloads the three public CDC files and reruns the analysis. If the files are already downloaded, optionally set `NHANES_XPT_DIR` to their directory.
+The code downloads the five public CDC files and reruns the analysis. The SBP analyses also require the R package `survey`. If the files are already downloaded, optionally set `NHANES_XPT_DIR` to their directory.
 
 - Lake, E. (2026). *Missing Data: Mechanisms and Methods*. BST220 Topic 13, Harvard T.H. Chan School of Public Health. Annotated course slides supplied for this project.
 - Pedersen, A. B., et al. (2017). [Missing data and multiple imputation in clinical epidemiological research](https://doi.org/10.2147/CLEP.S129785). *Clinical Epidemiology*, 9, 157–166. See Table 2 for the comparison of approaches.
 - DuGoff, E. H., Schuler, M., & Stuart, E. A. (2014). [Generalizing observational study results: applying propensity score methods to complex surveys](https://doi.org/10.1111/1475-6773.12090). *Health Services Research*, 49(1), 284–303.
-- Granger, E., Sergeant, J. C., & Lunt, M. (2019). [Combining multiple imputation and propensity score analysis in observational studies](https://doi.org/10.1002/sim.8355). *Statistics in Medicine*, 38, 5120–5132.
+- Granger, E., Sergeant, J. C., & Lunt, M. (2019). [Avoiding pitfalls when combining multiple imputation and propensity scores](https://doi.org/10.1002/sim.8355). *Statistics in Medicine*, 38, 5120–5132.
 
-I used OpenAI ChatGPT to help revise this vignette, write and run analysis code, and check the reported results.
+OpenAI ChatGPT was used to help revise this vignette, write and run analysis code, and check the reported results.
 
 ```{r}
 #| label: reproducibility
 sessionInfo()
 ```
-
