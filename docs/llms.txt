@@ -43,3 +43,4 @@ first.
   Pressure](https://Leo-Zihan-Z.github.io/finalproject/articles/nhanes.md):
 - [BST260 Final Project
   Proposal](https://Leo-Zihan-Z.github.io/finalproject/articles/proposal.md):
+- [Matching States on Historical Trends to Predict Homicide Mortality](https://Leo-Zihan-Z.github.io/finalproject/articles/gunleg.md)

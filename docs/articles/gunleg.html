@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!-- Article rendered from Quarto source using the existing pkgdown site layout. --><html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Matching States on Historical Trends to Predict Homicide Mortality • finalproject</title>
+<script src="../deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="../deps/bootstrap-5.3.1/bootstrap.min.css" rel="stylesheet">
+<script src="../deps/bootstrap-5.3.1/bootstrap.bundle.min.js"></script><link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script>
+
+<!-- pkgdown --><script src="../pkgdown.js"></script><meta property="og:title" content="Matching States on Historical Trends to Predict Homicide Mortality">
+</head>
+<body>
+    <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
+
+
+    <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
+
+    <a class="navbar-brand me-2" href="../index.html">finalproject</a>
+
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.2</small>
+
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div id="navbar" class="collapse navbar-collapse ms-3">
+      <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+<li class="active nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
+<li><a class="dropdown-item" href="../articles/nhanes.html">Recreational Physical Activity, Body Mass Index, and Blood Pressure</a></li>
+    <li><a class="dropdown-item" href="../articles/gunleg.html">Matching States on Historical Trends to Predict Homicide Mortality</a></li>
+    <li><a class="dropdown-item" href="../articles/proposal.html">BST260 Final Project Proposal</a></li>
+  </ul>
+</li>
+      </ul>
+<ul class="navbar-nav">
+<li class="nav-item"><form class="form-inline" role="search">
+ <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json">
+</form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/Leo-Zihan-Z/finalproject/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+      </ul>
+</div>
+
+
+  </div>
+</nav><div class="container template-quarto">
+<div class="row">
+  <main id="main" class="col-md-9"><div class="page-header">
+
+      <h1>Matching States on Historical Trends to Predict Homicide Mortality</h1>
+
+      <p class="author">Leo Zhuang</p>
+
+      <small class="dont-index">Source: <a href="https://github.com/Leo-Zihan-Z/finalproject/blob/HEAD/vignettes/gunleg.qmd" class="external-link"><code>vignettes/gunleg.qmd</code></a></small>
+      <div class="d-none name"><code></code></div>
+    </div>
+
+
+
+
+
+
+    <section class="level2"><h2 id="abstract">Abstract<a class="anchor" aria-label="anchor" href="#abstract"></a></h2>
+<p>To predict a state’s homicide mortality, we matched it to states with similar historical trends and used their observed rates in the target year. For California’s withheld 2019–2020 outcomes, the most historically similar quarter of comparison states had a median mean absolute error of 0.60 deaths per 100,000, compared with 2.12 in the least similar quarter. As an illustration, borrowing New York’s rates reduced California’s error from 0.78 to 0.29 compared with extrapolating California’s trend alone. We then used the method to estimate a 2022 benchmark for Ohio under its prior legal regime: 8.61 deaths per 100,000 versus 8.50 observed. The difference was small relative to the prediction errors seen in comparison states.</p>
+</section>
+<section class="level2"><h2 id="motivation-why-borrow-another-states-trajectory">Motivation: Why borrow another state’s trajectory?<a class="anchor" aria-label="anchor" href="#motivation-why-borrow-another-states-trajectory"></a></h2>
+<p>If Ohio had kept its prior law, what homicide mortality rate would we have expected in 2022? We observe only Ohio’s actual rate, so we need a prediction to use as a benchmark. Extending Ohio’s own past trend is one option, but it cannot account for a change shared by many states, such as the rise in homicide mortality in 2020. A state that previously moved in step with Ohio can supply information about what was happening in the target year. The two states do not need to have the same mortality rate; what matters is whether the gap between them tends to stay stable.</p>
+<p>We first test this idea where we can check the answer: we hide California’s 2019 and 2020 outcomes, predict them using the other states’ observed rates, and see whether better historical matches give smaller errors. We then use the same procedure to build a benchmark for Ohio after its 2021 policy change.</p>
+</section>
+<section class="level2"><h2 id="data-and-study-design">Data and study design<a class="anchor" aria-label="anchor" href="#data-and-study-design"></a></h2>
+<p>We extended the state trajectories explored in Problem Set 3 using the <a href="https://github.com/Leo-Zihan-Z/finalproject/blob/main/data/cdcmurd.rda">CDC homicide mortality data</a> and <a href="https://github.com/Leo-Zihan-Z/finalproject/blob/main/data/gunleg.rda">RAND state firearm law records</a> distributed with the package. The unit of analysis was the state-year. The outcome was the reported homicide mortality rate, in deaths per 100,000 residents. The RAND records supplied the policy class, direction, and dates.</p>
+<p>We used 2014–2018 to select comparison states and estimate historical gaps, and reserved 2019–2020 to evaluate predictions. For the policy application, we treated 2021 as a transition year and compared predictions with observed rates in 2022. Arkansas, North Dakota, and Ohio had recorded 2021 changes in the RAND castle-doctrine policy class. North Dakota had only two observed rates during 2014–2018 in the package data, so we did not use it in the primary prediction analysis.</p>
+</section>
+<section class="level2"><h2 id="prediction-methods">Prediction methods<a class="anchor" aria-label="anchor" href="#prediction-methods"></a></h2>
+<p>We compared two approaches. The first extrapolated a linear trend fitted to the target state’s own 2014–2018 rates. The second used a comparison state’s rate in the prediction year and added the average historical gap between the two states. We ranked eligible comparison states by the sample standard deviation of this gap in 2014–2018. Two states could therefore have different mortality rates and still rank highly if the difference between them was stable. When using three comparison states, we averaged their three gap-adjusted predictions with equal weights.</p>
+<p>We evaluated mean absolute error (MAE), the average absolute difference between the predicted and observed rates, in 2019 and 2020. Because the comparison approach uses other states’ observed rates in those years, it can reflect a shared change that a forecast based only on a state’s own past cannot see. This distinction is especially relevant to 2020.</p>
+</section>
+<section class="level2"><h2 id="results">Results<a class="anchor" aria-label="anchor" href="#results"></a></h2>
+<section class="level3"><h3 id="do-similar-historical-trends-improve-prediction">1. Do similar historical trends improve prediction?<a class="anchor" aria-label="anchor" href="#do-similar-historical-trends-improve-prediction"></a></h3>
+<p>New York ranked ninth among 41 eligible comparison states for California. Its use reduced California’s held-out MAE from 0.78 to 0.29. Most of the improvement came in 2020: the state-only model predicted 5.16 against an observed rate of 6.10, while the New York comparison predicted 6.34. Across all 41 candidates, the quarter with the most similar historical trends had a median MAE of 0.60, compared with 2.12 in the least similar quarter. This broader comparison helps distinguish the prediction pattern from one favorable example.</p>
+<figure id="fig-california">
+<img class="img-fluid" src="gunleg_files/figure-html/california-validation.png" alt="California observed and predicted rates in the held-out years. The right panel shows held-out prediction error across the 41 candidate comparison states, grouped by historical trend similarity." />
+<figcaption aria-hidden="true">California observed and predicted rates in the held-out years. The right panel shows held-out prediction error across the 41 candidate comparison states, grouped by historical trend similarity.</figcaption>
+</figure>
+</section>
+<section class="level3"><h3 id="how-did-ohio-diverge-from-colorado-and-virginia">2. How did Ohio diverge from Colorado and Virginia?<a class="anchor" aria-label="anchor" href="#how-did-ohio-diverge-from-colorado-and-virginia"></a></h3>
+<p>Ohio moved in a more permissive direction in the castle-doctrine policy class in 2021, while Colorado and Virginia each recorded more restrictive changes in other firearm policy classes. Their historical mortality trends make them informative comparison states, although the laws they changed were not the same. Using the average of the two gap-adjusted predictions, Ohio’s predicted 2022 rate was 9.38 and its observed rate was 8.50, a difference of −0.88 deaths per 100,000. Starting the training window in 2016 left held-out MAE at 0.60 to two decimals and changed the 2022 prediction to 9.50.</p>
+<figure id="fig-ohio">
+<img class="img-fluid" src="gunleg_files/figure-html/ohio-comparisons.png" alt="The solid lines show observed rates. The purple diamond is Ohio’s 2022 benchmark: the mean of the Colorado and Virginia rates after adjusting each to Ohio’s mortality level using the average 2014–2018 gap." />
+<figcaption aria-hidden="true">The solid lines show observed rates. The purple diamond is Ohio’s 2022 benchmark: the mean of the Colorado and Virginia rates after adjusting each to Ohio’s mortality level using the average 2014–2018 gap.</figcaption>
+</figure>
+</section>
+<section class="level3"><h3 id="what-would-we-predict-for-ohio-if-its-law-had-stayed-the-same">3. What would we predict for Ohio if its law had stayed the same?<a class="anchor" aria-label="anchor" href="#what-would-we-predict-for-ohio-if-its-law-had-stayed-the-same"></a></h3>
+<p>For this separate analysis, we selected from 42 states with complete 2014–2020 rates and no recorded effective-date or supersession change in the castle-doctrine class during 2019–2022. We excluded the three 2021 change states and the District of Columbia. Extending the exclusion window to 2014–2022 left 39 states. The single highest-ranked donor was Kansas; the three highest-ranked donors were Kansas, Arizona, and Pennsylvania.</p>
+<div class="table-responsive"><table class="table caption-top">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Prediction for Ohio</th>
+<th style="text-align: right;">2019–2020 MAE</th>
+<th style="text-align: right;">Predicted 2022 rate</th>
+<th style="text-align: right;">Observed minus predicted</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Ohio-only linear trend</td>
+<td style="text-align: right;">1.02</td>
+<td style="text-align: right;">9.22</td>
+<td style="text-align: right;">−0.72</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kansas</td>
+<td style="text-align: right;">0.70</td>
+<td style="text-align: right;">7.00</td>
+<td style="text-align: right;">+1.50</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kansas, Arizona, and Pennsylvania</td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">8.61</td>
+<td style="text-align: right;">−0.11</td>
+</tr>
+</tbody>
+</table></div>
+<figure id="fig-ohio-error">
+<img class="img-fluid" src="gunleg_files/figure-html/ohio-prediction-error.png" alt="Ohio’s observed 2022 rate (navy) and its predictions using three comparison states (purple) or Kansas alone (amber). The purple bar represents the prediction errors observed across comparison states, translated to the Ohio scale." />
+<figcaption aria-hidden="true">Ohio’s observed 2022 rate (navy) and its predictions using three comparison states (purple) or Kansas alone (amber). The purple bar represents the prediction errors observed across comparison states, translated to the Ohio scale.</figcaption>
+</figure>
+<p>To see how large the errors can be, we took each of the 42 eligible comparison states in turn and predicted its 2022 rate from its own three best matches among the other 41 states. We selected matches and estimated the historical gaps using 2014–2018, just as we did for Ohio. The middle 90% of the observed-minus-predicted errors ran from −2.03 to +1.73 deaths per 100,000. Adding those limits to Ohio’s prediction of 8.61 gives a <strong>reference range of 6.59–10.34</strong>. This summarizes how far the method missed in other states in 2022. It is not a confidence interval or a prediction interval with guaranteed 90% coverage for Ohio.</p>
+<p>The three-state model gave the smallest held-out error among these models and predicted a 2022 rate close to Ohio’s observed 8.50. Kansas alone put the observed rate above the prediction rather than below it. For Arkansas, the state-only trend had lower held-out error than either donor model (1.54 versus 1.91 for Kansas and 1.70 for three donors).</p>
+</section>
+</section>
+<section class="level2"><h2 id="discussion">Discussion<a class="anchor" aria-label="anchor" href="#discussion"></a></h2>
+<p>Similar past trends gave us a useful way to choose comparison states without looking at 2022. The California comparison illustrates why: New York’s trajectory captured much of the increase in 2020 that California’s earlier trend did not anticipate. This approach improved prediction for Ohio in the held-out years but did not improve it for Arkansas. With only two held-out years, one of them 2020, there is limited evidence about how well the comparisons would work under other conditions.</p>
+<p>For Ohio, the difference between its observed rate and a predicted rate under its prior legal regime depended on the comparison states. The comparison with Colorado and Virginia answers a different question: how Ohio diverged from two states with similar histories and different policy changes. Neither comparison isolates the effect of Ohio’s law.</p>
+</section>
+</main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside>
+</div>
+
+
+    <footer><div class="pkgdown-footer-left">
+  <p>Developed by Zihan Zhuang.</p>
+</div>
+
+<div class="pkgdown-footer-right">
+  <p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.1.</p>
+</div>
+
+    </footer>
+</div>
+
+
+
+
+
+  </body>
+</html>
