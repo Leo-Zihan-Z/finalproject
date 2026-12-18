@@ -16,7 +16,6 @@ fills, though its size varied. Since NHANES measured activity and BMI in
 the same survey cycle, this comparison cannot establish which came
 first.
 
-- [NHANES analysis: Recreational physical activity and
-  BMI](https://leo-zihan-z.github.io/finalproject/articles/nhanes.html)
+- [Propensity Score Full Matching Finds Lower BMI Among Recreationally Active Adults](https://leo-zihan-z.github.io/finalproject/articles/nhanes.html)
 - [BST260 Final Project
   Proposal](https://leo-zihan-z.github.io/finalproject/articles/proposal.html)

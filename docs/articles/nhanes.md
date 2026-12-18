@@ -1,4 +1,6 @@
-# Recreational Physical Activity, Body Mass Index, and Blood Pressure
+# Propensity Score Full Matching Finds Lower BMI Among Recreationally Active Adults
+
+![The matched BMI gap stayed negative after filling in missing income-to-poverty ratios and matching again.](figures/nhanes-overview.svg){fig-alt="After full matching, BMI was 1.23 kg/m² lower among recreationally active adults in complete cases and 0.95 kg/m² lower on average after imputing missing income-to-poverty ratios and rematching." width="100%"}
 
 ## Abstract
 

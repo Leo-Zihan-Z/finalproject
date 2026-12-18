@@ -1,5 +1,7 @@
 # Matching States on Historical Trends to Predict Homicide Mortality
 
+![Both groups use the same prediction method. What changes is how closely their earlier trends matched California’s.](figures/gunleg-overview.svg){fig-alt="California’s 2019–2020 median held-out MAE was 0.60 deaths per 100,000 among the most historically similar quarter of comparison states, versus 2.12 among the least similar quarter." width="100%"}
+
 ## Abstract
 
 To predict a state's homicide mortality, we matched it to states with similar historical trends and used their observed rates in the target year. For California's withheld 2019–2020 outcomes, the most historically similar quarter of comparison states had a median mean absolute error of 0.60 deaths per 100,000, compared with 2.12 in the least similar quarter. As an illustration, borrowing New York's rates reduced California's error from 0.78 to 0.29 compared with extrapolating California's trend alone. We then used the method to estimate a 2022 benchmark for Ohio under its prior legal regime: 8.61 deaths per 100,000 versus 8.50 observed. The difference was small relative to the prediction errors seen in comparison states.

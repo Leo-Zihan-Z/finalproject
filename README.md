@@ -4,5 +4,5 @@ For my BST260 project, I used the original CDC NHANES 2011–2012 files to ask h
 
 In the main complete-case analysis, the largest absolute standardized difference in the measured background variables fell from 0.556 before matching to 0.067 after matching. After matching, adults who reported recreational activity had a BMI that was 1.23 kg/m² lower on average. The difference stayed negative with direct matching and across the PIR fills, though its size varied. Since NHANES measured activity and BMI in the same survey cycle, this comparison cannot establish which came first.
 
-- [NHANES analysis: Recreational physical activity and BMI](https://leo-zihan-z.github.io/finalproject/articles/nhanes.html)
+- [Propensity Score Full Matching Finds Lower BMI Among Recreationally Active Adults](https://leo-zihan-z.github.io/finalproject/articles/nhanes.html)
 - [BST260 Final Project Proposal](https://leo-zihan-z.github.io/finalproject/articles/proposal.html)

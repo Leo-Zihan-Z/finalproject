@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="326" viewBox="0 0 720 326" role="img" aria-labelledby="title desc">
+<title id="title">Similar states gave smaller prediction errors for California</title>
+<desc id="desc">Across 41 comparison states, the most similar quarter by past trends had a median held-out mean absolute error of 0.60 deaths per 100,000, versus 2.12 for the least similar quarter.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#112b3c"/><stop offset="1" stop-color="#18445a"/></linearGradient></defs>
+<rect width="720" height="326" rx="23" fill="url(#bg)"/>
+<path d="M604 26l20 19 20-11 23 27 19-20m-79 0 18 10 18-14 24 22 18-16" fill="none" stroke="#75e3cc" stroke-width="2" opacity=".57" stroke-linecap="round"/>
+<g font-family="system-ui, sans-serif">
+ <text x="35" y="41" font-size="19" font-weight="700" letter-spacing="1.35" fill="#a5e9ed">CALIFORNIA · 2019–2020 HOLDOUT</text>
+ <text x="34" y="89" font-size="34" font-weight="750" fill="white">Similar trends, smaller errors</text>
+ <rect x="34" y="112" width="652" height="158" rx="15" fill="#203f51" stroke="#4e717f"/>
+ <text x="55" y="158" font-size="21" font-weight="700" fill="#e9fbff">Most similar quarter</text>
+ <text x="55" y="218" font-size="21" font-weight="700" fill="#e9fbff">Least similar quarter</text>
+ <path d="M286 128v109" stroke="#8bb0bb" stroke-width="2"/>
+ <path d="M288 141h85v24h-85z" fill="#85eed5"/>
+ <path d="M288 201h300v24H288z" fill="#ffc996"/>
+ <text x="386" y="162" font-size="26" font-weight="750" fill="#a1f4e2">0.60</text>
+ <text x="603" y="222" font-size="26" font-weight="750" fill="#ffe0bc">2.12</text>
+ <text x="35" y="303" font-size="19" fill="#eefaff">Median prediction error · deaths per 100,000</text>
+</g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="326" viewBox="0 0 720 326" role="img" aria-labelledby="title desc">
+<title id="title">The matched BMI gap persists after filling in missing income</title>
+<desc id="desc">Matched BMI is lower among recreationally active adults by 1.23 kilograms per square meter in complete cases and by 0.95 on average after filling missing income-to-poverty ratios and matching again.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#20163e"/><stop offset="1" stop-color="#452566"/></linearGradient></defs>
+<rect width="720" height="326" rx="23" fill="url(#bg)"/>
+<path d="M632 0h88v115c-43-5-83-40-88-115z" fill="#543479"/>
+<circle cx="670" cy="33" r="41" fill="none" stroke="#c99bf6" stroke-width="1.5" opacity=".4"/>
+<g font-family="system-ui, sans-serif">
+ <text x="35" y="41" font-size="19" font-weight="700" letter-spacing="1.8" fill="#e5c9ff">NHANES 2011–2012</text>
+ <text x="34" y="89" font-size="34" font-weight="750" fill="white">Does the matched BMI gap hold up?</text>
+ <rect x="34" y="114" width="310" height="157" rx="15" fill="#392657" stroke="#8a70aa"/>
+ <rect x="376" y="114" width="310" height="157" rx="15" fill="#fff1df"/>
+ <path d="M352 191h15m-6-7 7 7-7 7" stroke="#edccff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="53" y="147" font-size="22" font-weight="700" fill="#f4e6ff">1 · Match complete cases</text>
+ <text x="395" y="147" font-size="22" font-weight="700" fill="#542b3f">2 · Fill missing income</text>
+ <text x="52" y="229" font-size="55" font-weight="750" fill="white">−1.23</text>
+ <text x="394" y="229" font-size="55" font-weight="750" fill="#803c46">−0.95</text>
+ <text x="55" y="251" font-size="18" fill="#e6d5f2">kg/m² after matching</text>
+ <text x="397" y="251" font-size="18" fill="#603846">kg/m² after matching again</text>
+ <text x="35" y="303" font-size="19" fill="#f1defa">BMI difference: recreationally active minus inactive adults</text>
+</g>
+</svg>
