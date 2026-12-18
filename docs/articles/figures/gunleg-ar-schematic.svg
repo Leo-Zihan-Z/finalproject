@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="298" viewBox="0 0 720 298" role="img" aria-labelledby="title desc">
+<title id="title">How AR(1) forecasts two years ahead</title>
+<desc id="desc">Fit a model through 2018. Use observed 2018 to predict 2019, then use predicted 2019 to predict 2020. Use actual rates from 2019 and 2020 only to evaluate error.</desc>
+<rect x="1" y="1" width="718" height="296" rx="21" fill="#f0f7f8" stroke="#cbdde5"/>
+<g font-family="system-ui, sans-serif" fill="#193646">
+ <text x="34" y="47" font-size="30" font-weight="750">How AR(1) forecasts two years ahead</text>
+ <text x="35" y="77" font-size="19" fill="#47616d">Fit on 1994–2018 or 2014–2018. Use the same two steps.</text>
+ <rect x="34" y="104" width="193" height="111" rx="14" fill="#fff" stroke="#9db1bd"/>
+ <rect x="264" y="104" width="192" height="111" rx="14" fill="#dcefe9" stroke="#78ae9c"/>
+ <rect x="493" y="104" width="193" height="111" rx="14" fill="#dcefe9" stroke="#78ae9c"/>
+ <g text-anchor="middle">
+  <text x="130" y="156" font-size="35" font-weight="750">2018</text>
+  <text x="360" y="156" font-size="35" font-weight="750">2019</text>
+  <text x="590" y="156" font-size="35" font-weight="750">2020</text>
+  <text x="130" y="187" font-size="21" font-weight="650">Observed rate</text>
+  <text x="360" y="187" font-size="21" font-weight="650">Predicted rate</text>
+  <text x="590" y="187" font-size="21" font-weight="650">Predicted rate</text>
+ </g>
+ <path d="M232 160h23m-7-7 7 7-7 7 M461 160h23m-7-7 7 7-7 7" fill="none" stroke="#457a71" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M35 236h650" stroke="#cbdde5"/>
+ <text x="35" y="268" font-size="20" font-weight="650">Actual 2019 and 2020 rates are used only to score the forecasts.</text>
+</g>
+</svg>

@@ -18,6 +18,8 @@ than inactive adults (95% confidence interval for active minus inactive,
 −1.04 to +0.68 mm Hg). Exploratory spline models suggested that the
 BMI–SBP relationship varied by activity group.
 
+![Example matched sets, not observed participants. Each set contains both groups, but the ratio of active to inactive adults can vary by set.](figures/nhanes-matching-schematic.svg){fig-alt="Full matching illustrates one active and three inactive adults in one matched set, and two active and one inactive adult in another. Then compare BMI using the matched weights." width="100%"}
+
 ## Research question, data, and study population
 
 We ask whether adults who report recreational physical activity have a

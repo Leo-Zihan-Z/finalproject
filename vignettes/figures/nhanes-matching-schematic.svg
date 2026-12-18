@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="326" viewBox="0 0 720 326" role="img" aria-labelledby="title desc">
+<title id="title">Full matching groups similar adults</title>
+<desc id="desc">One example group contains one active adult and three inactive adults. Another contains two active adults and one inactive adult. Within a group, adults have similar estimated probabilities of recreational activity.</desc>
+<rect x="1" y="1" width="718" height="324" rx="21" fill="#f8f3fc" stroke="#dfd0eb"/>
+<g font-family="system-ui, sans-serif" fill="#30234b">
+ <text x="34" y="46" font-size="30" font-weight="750">Full matching groups similar adults</text>
+ <text x="35" y="76" font-size="20" fill="#614d75">Match on estimated likelihood of recreational activity.</text>
+ <rect x="34" y="103" width="310" height="139" rx="14" fill="#fff" stroke="#d7c3e8"/>
+ <rect x="376" y="103" width="310" height="139" rx="14" fill="#fff" stroke="#d7c3e8"/>
+ <text x="55" y="138" font-size="21" font-weight="700">Example matched set 1</text>
+ <text x="397" y="138" font-size="21" font-weight="700">Example matched set 2</text>
+ <circle cx="72" cy="178" r="17" fill="#7348a3" stroke="#7348a3" stroke-width="3"/><text x="72" y="184" text-anchor="middle" font-size="16" font-weight="750" fill="#fff">A</text>
+ <circle cx="125" cy="178" r="17" fill="#fff" stroke="#bc654d" stroke-width="3"/><text x="125" y="184" text-anchor="middle" font-size="16" font-weight="750" fill="#8d4837">I</text>
+<circle cx="175" cy="178" r="17" fill="#fff" stroke="#bc654d" stroke-width="3"/><text x="175" y="184" text-anchor="middle" font-size="16" font-weight="750" fill="#8d4837">I</text>
+<circle cx="225" cy="178" r="17" fill="#fff" stroke="#bc654d" stroke-width="3"/><text x="225" y="184" text-anchor="middle" font-size="16" font-weight="750" fill="#8d4837">I</text>
+ <circle cx="414" cy="178" r="17" fill="#7348a3" stroke="#7348a3" stroke-width="3"/><text x="414" y="184" text-anchor="middle" font-size="16" font-weight="750" fill="#fff">A</text>
+<circle cx="464" cy="178" r="17" fill="#7348a3" stroke="#7348a3" stroke-width="3"/><text x="464" y="184" text-anchor="middle" font-size="16" font-weight="750" fill="#fff">A</text>
+ <circle cx="517" cy="178" r="17" fill="#fff" stroke="#bc654d" stroke-width="3"/><text x="517" y="184" text-anchor="middle" font-size="16" font-weight="750" fill="#8d4837">I</text>
+ <text x="54" y="224" font-size="18" fill="#614d75">1 active : 3 inactive</text>
+ <text x="396" y="224" font-size="18" fill="#614d75">2 active : 1 inactive</text>
+ <path d="M35 266h650" stroke="#dfd0eb"/>
+ <text x="35" y="301" font-size="20" font-weight="650">Then compare BMI using the matched weights.</text>
+</g>
+</svg>
