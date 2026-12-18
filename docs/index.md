@@ -1,5 +1,8 @@
 # Recreational physical activity and BMI
 
+- [Vignette 1: Propensity Score Full Matching Finds Lower BMI Among Recreationally Active Adults](https://leo-zihan-z.github.io/finalproject/articles/nhanes.html)
+- [Vignette 2: Matching States on Historical Trends to Predict Homicide Mortality](https://leo-zihan-z.github.io/finalproject/articles/gunleg.html)
+
 For my BST260 project, I used the original CDC NHANES 2011–2012 files to
 ask how BMI differs between adults who report moderate or vigorous
 recreational activity and similar adults who report neither. I used full
@@ -16,6 +19,5 @@ fills, though its size varied. Since NHANES measured activity and BMI in
 the same survey cycle, this comparison cannot establish which came
 first.
 
-- [Propensity Score Full Matching Finds Lower BMI Among Recreationally Active Adults](https://leo-zihan-z.github.io/finalproject/articles/nhanes.html)
 - [BST260 Final Project
   Proposal](https://leo-zihan-z.github.io/finalproject/articles/proposal.html)
