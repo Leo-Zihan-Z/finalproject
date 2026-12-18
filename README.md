@@ -1,4 +1,4 @@
-# Recreational physical activity and BMI
+# A Snapshot of Statistical Approaches to Comparison and Prediction in Public Health
 
 - [Vignette 1: Propensity Score Full Matching Finds Lower BMI Among Recreationally Active Adults](https://leo-zihan-z.github.io/finalproject/articles/nhanes.html)
 - [Vignette 2: Matching States on Historical Trends to Predict Homicide Mortality](https://leo-zihan-z.github.io/finalproject/articles/gunleg.html)
