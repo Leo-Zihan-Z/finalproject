@@ -1,7 +1,5 @@
 # Matching States on Historical Trends to Predict Homicide Mortality
 
-![Both groups use the same prediction method. What changes is how closely their earlier trends matched California’s.](figures/gunleg-overview.svg){fig-alt="California’s 2019–2020 median held-out MAE was 0.60 deaths per 100,000 among the most historically similar quarter of comparison states, versus 2.12 among the least similar quarter." width="100%"}
-
 ## Abstract
 
 To predict a state's homicide mortality, we matched it to states with similar historical trends and used their observed rates in the target year. For California's withheld 2019–2020 outcomes, the most historically similar quarter of comparison states had a median mean absolute error of 0.60 deaths per 100,000, compared with 2.12 in the least similar quarter. As an illustration, borrowing New York's rates reduced California's error from 0.78 to 0.29 compared with extrapolating California's trend alone. We then used the method to estimate a 2022 benchmark for Ohio under its prior legal regime: 8.61 deaths per 100,000 versus 8.50 observed. The difference was small relative to the prediction errors seen in comparison states.
@@ -11,6 +9,8 @@ To predict a state's homicide mortality, we matched it to states with similar hi
 If Ohio had kept its prior law, what homicide mortality rate would we have expected in 2022? We observe only Ohio's actual rate, so we need a prediction to use as a benchmark. Extending Ohio's own past trend is one option, but it cannot account for a change shared by many states, such as the rise in homicide mortality in 2020. A state that previously moved in step with Ohio can supply information about what was happening in the target year. The two states do not need to have the same mortality rate; what matters is whether the gap between them tends to stay stable.
 
 We first test this idea where we can check the answer: we hide California's 2019 and 2020 outcomes, predict them using the other states' observed rates, and see whether better historical matches give smaller errors. We then use the same procedure to build a benchmark for Ohio after its 2021 policy change.
+
+![The target state’s predicted rate equals the comparison state’s observed rate in the prediction year plus the average target-minus-comparison gap from the training years.](figures/gunleg-method-schematic.svg){fig-alt="Illustration with hypothetical data. The comparison and target states move together during training. In the prediction year, shifting the comparison state’s observed rate by the historical gap gives the target state’s predicted rate." width="100%"}
 
 ## Data and study design
 
