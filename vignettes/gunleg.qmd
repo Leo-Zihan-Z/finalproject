@@ -62,6 +62,18 @@ To see how large the errors can be, we took each of the 42 eligible comparison s
 
 The three-state model gave the smallest held-out error among these models and predicted a 2022 rate close to Ohio's observed 8.50. Kansas alone put the observed rate above the prediction rather than below it. For Arkansas, the state-only trend had lower held-out error than either donor model (1.54 versus 1.91 for Kansas and 1.70 for three donors).
 
+### 4. Does a longer state history improve AR(1) prediction? {#ar1-baseline}
+
+As a check on the state-only baseline, we used CDC WONDER age-adjusted homicide mortality rates to fit a separate AR(1) model for California, Ohio, and Arkansas. Each model uses the preceding year’s rate to predict the next year. We compared training from 1994 or 2014 through 2018 and predicted 2019–2020 recursively, without using the observed 2019 rate to predict 2020.
+
+| State | MAE, 2014–2018 training | MAE, 1994–2018 training |
+|:---|---:|---:|
+| California | 0.77 | 0.73 |
+| Ohio | 1.25 | 1.29 |
+| Arkansas | 2.07 | 2.68 |
+
+MAE is measured in deaths per 100,000 people. Adding 20 years slightly lowered the error in California but raised it in Ohio and Arkansas. A longer record did not consistently improve this baseline, so we kept the matched-state approach for the Ohio no-change prediction. The longer window spans the 1999 change from ICD-9 to ICD-10, and both models were evaluated on only two years.
+
 ## Discussion
 
 Similar past trends gave us a useful way to choose comparison states without looking at 2022. The California comparison illustrates why: New York's trajectory captured much of the increase in 2020 that California's earlier trend did not anticipate. This approach improved prediction for Ohio in the held-out years but did not improve it for Arkansas. With only two held-out years, one of them 2020, there is limited evidence about how well the comparisons would work under other conditions.

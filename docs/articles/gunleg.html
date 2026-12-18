@@ -143,6 +143,17 @@
 <p>To see how large the errors can be, we took each of the 42 eligible comparison states in turn and predicted its 2022 rate from its own three best matches among the other 41 states. We selected matches and estimated the historical gaps using 2014–2018, just as we did for Ohio. The middle 90% of the observed-minus-predicted errors ran from −2.03 to +1.73 deaths per 100,000. Adding those limits to Ohio’s prediction of 8.61 gives a <strong>reference range of 6.59–10.34</strong>. This summarizes how far the method missed in other states in 2022. It is not a confidence interval or a prediction interval with guaranteed 90% coverage for Ohio.</p>
 <p>The three-state model gave the smallest held-out error among these models and predicted a 2022 rate close to Ohio’s observed 8.50. Kansas alone put the observed rate above the prediction rather than below it. For Arkansas, the state-only trend had lower held-out error than either donor model (1.54 versus 1.91 for Kansas and 1.70 for three donors).</p>
 </section>
+<section class="level3"><h3 id="ar1-baseline">4. Does a longer state history improve AR(1) prediction?<a class="anchor" aria-label="anchor" href="#ar1-baseline"></a></h3>
+<p>As a check on the state-only baseline, we used CDC WONDER age-adjusted homicide mortality rates to fit a separate AR(1) model for California, Ohio, and Arkansas. Each model uses the preceding year’s rate to predict the next year. We compared training from 1994 or 2014 through 2018 and predicted 2019–2020 recursively, without using the observed 2019 rate to predict 2020.</p>
+<table class="table">
+<thead><tr><th scope="col">State</th><th scope="col" class="text-end">MAE, 2014–2018 training</th><th scope="col" class="text-end">MAE, 1994–2018 training</th></tr></thead>
+<tbody>
+<tr><th scope="row">California</th><td class="text-end">0.77</td><td class="text-end">0.73</td></tr>
+<tr><th scope="row">Ohio</th><td class="text-end">1.25</td><td class="text-end">1.29</td></tr>
+<tr><th scope="row">Arkansas</th><td class="text-end">2.07</td><td class="text-end">2.68</td></tr>
+</tbody></table>
+<p>MAE is measured in deaths per 100,000 people. Adding 20 years slightly lowered the error in California but raised it in Ohio and Arkansas. A longer record did not consistently improve this baseline, so we kept the matched-state approach for the Ohio no-change prediction. The longer window spans the 1999 change from ICD-9 to ICD-10, and both models were evaluated on only two years.</p>
+</section>
 </section>
 <section class="level2"><h2 id="discussion">Discussion<a class="anchor" aria-label="anchor" href="#discussion"></a></h2>
 <p>Similar past trends gave us a useful way to choose comparison states without looking at 2022. The California comparison illustrates why: New York’s trajectory captured much of the increase in 2020 that California’s earlier trend did not anticipate. This approach improved prediction for Ohio in the held-out years but did not improve it for Arkansas. With only two held-out years, one of them 2020, there is limited evidence about how well the comparisons would work under other conditions.</p>
