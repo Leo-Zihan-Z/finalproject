@@ -1,7 +1,13 @@
 # A Snapshot of Statistical Approaches to Comparison and Prediction in Public Health
 
 - [Vignette 1: Propensity Score Full Matching Finds Lower BMI Among Recreationally Active Adults](https://leo-zihan-z.github.io/finalproject/articles/nhanes.html)
+
+  ![Full matching groups similar active and inactive adults before comparing BMI.](articles/figures/nhanes-matching-schematic.svg)
+
 - [Vignette 2: Matching States on Historical Trends to Predict Homicide Mortality](https://leo-zihan-z.github.io/finalproject/articles/gunleg.html)
+
+  ![Historical trends identify a comparison state whose observed rate helps predict the target state’s rate.](articles/figures/gunleg-method-schematic.svg)
+
 
 For my BST260 project, I used the original CDC NHANES 2011–2012 files to
 ask how BMI differs between adults who report moderate or vigorous
