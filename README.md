@@ -2,7 +2,7 @@
 
 - [Vignette 1: Propensity Score Full Matching Finds Lower BMI Among Recreationally Active Adults](https://leo-zihan-z.github.io/finalproject/articles/nhanes.html)
 
-  ![Full matching groups similar active and inactive adults before comparing BMI.](docs/articles/figures/nhanes-matching-schematic.svg)
+  ![Full matching groups similar active and inactive adults before comparing BMI.](docs/articles/figures/nhanes-matching-home.svg)
 
 - [Vignette 2: Matching States on Historical Trends to Predict Homicide Mortality](https://leo-zihan-z.github.io/finalproject/articles/gunleg.html)
 

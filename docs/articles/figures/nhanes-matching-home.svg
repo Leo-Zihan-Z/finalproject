@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="388" viewBox="0 0 720 388" role="img" aria-labelledby="title desc">
+<title id="title">Match similar adults, then compare BMI</title>
+<desc id="desc">An illustrative full matching diagram. One group contains one recreationally active adult and three inactive adults. A second group contains two active adults and one inactive adult. Adults in each set have similar estimated probabilities of being active. The final comparison uses matching weights.</desc>
+<defs>
+  <linearGradient id="paper" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f4f3ff"/><stop offset="1" stop-color="#eef8fa"/></linearGradient>
+  <linearGradient id="finish" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#322858"/><stop offset="1" stop-color="#174958"/></linearGradient>
+  <g id="active"><circle r="23" fill="#eae4ff"/><circle cy="-5.5" r="4.6" fill="#633ab3"/><path d="M-9 10v-1a9 9 0 0 1 18 0v1Z" fill="#633ab3"/></g>
+  <g id="inactive"><rect x="-21" y="-21" width="42" height="42" rx="11" fill="#e2f3ef" stroke="#a2d5ca"/><circle cy="-5.5" r="4.6" fill="none" stroke="#176f63" stroke-width="2"/><path d="M-9 10v-1a9 9 0 0 1 18 0v1Z" fill="none" stroke="#176f63" stroke-width="2" stroke-linejoin="round"/></g>
+</defs>
+<rect x="1" y="1" width="718" height="386" rx="24" fill="url(#paper)" stroke="#d9d9eb"/>
+<g font-family="system-ui,-apple-system,sans-serif" fill="#20213a">
+  <text x="30" y="36" font-size="15" font-weight="750" letter-spacing="2" fill="#5c4895">PROPENSITY SCORE FULL MATCHING</text>
+  <text x="30" y="77" font-size="34" font-weight="750">Match similar adults, then compare BMI</text>
+  <text x="32" y="108" font-size="18" fill="#555571">Group adults with a similar estimated likelihood of being active.</text>
+  <rect x="30" y="132" width="321" height="139" rx="15" fill="#fff" stroke="#dcd9ef"/>
+  <rect x="369" y="132" width="321" height="139" rx="15" fill="#fff" stroke="#d5e7e8"/>
+  <text x="50" y="161" font-size="17" font-weight="720">Example matched set 1</text>
+  <text x="389" y="161" font-size="17" font-weight="720">Example matched set 2</text>
+  <use href="#active" x="73" y="200"/><use href="#inactive" x="134" y="200"/><use href="#inactive" x="195" y="200"/><use href="#inactive" x="256" y="200"/><use href="#active" x="412" y="200"/><use href="#active" x="473" y="200"/><use href="#inactive" x="534" y="200"/>
+  <text x="50" y="251" font-size="18" fill="#4e4d67">1 active + 3 inactive</text>
+  <text x="389" y="251" font-size="18" fill="#4e4d67">2 active + 1 inactive</text>
+  <circle cx="40" cy="292" r="6" fill="#633ab3"/><text x="54" y="298" font-size="16">Recreationally active</text>
+  <rect x="265" y="286" width="12" height="12" rx="3" fill="#e2f3ef" stroke="#176f63"/><text x="287" y="298" font-size="16">Not recreationally active</text>
+  <rect x="30" y="318" width="660" height="49" rx="11" fill="url(#finish)"/>
+  <path d="M48 343h20m-7-7 7 7-7 7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="81" y="350" font-size="20" font-weight="650" fill="#fff">Compare average BMI using the matching weights.</text>
+</g>
+</svg>
