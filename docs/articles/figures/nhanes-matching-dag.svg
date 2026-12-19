@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="672" viewBox="0 0 1160 672" role="img" aria-labelledby="title desc">
+<title id="title">Matching, BMI, and missing income data</title><desc id="desc">The six covariates used for matching are represented as proposed common causes of recreational activity and BMI. An amber note shows that the income-to-poverty ratio was missing for 451 of 5,319 participants. Eligible missing PIR values were imputed, and matching was repeated as a sensitivity analysis.</desc>
+<defs><marker id="gray" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path fill="#8171a4" d="M0 0l12 6L0 12Z"/></marker><marker id="teal" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path fill="#4f8b91" d="M0 0l12 6L0 12Z"/></marker><marker id="gold" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path fill="#a86a20" d="M0 0l12 6L0 12Z"/></marker><marker id="purple" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path fill="#7947ae" d="M0 0l12 6L0 12Z"/></marker></defs>
+<rect x="1" y="1" width="1158" height="670" rx="24" fill="#faf8ff" stroke="#ded5ee" stroke-width="2"/>
+<g font-family="DejaVu Sans,sans-serif" text-anchor="middle">
+<text x="580" y="37" font-size="15" font-weight="700" letter-spacing="2" fill="#704a99">NHANES 2011–2012 · HYPOTHESIZED DAG</text>
+<text x="580" y="87" font-size="36" font-weight="700" fill="#282239">Why match before comparing BMI?</text>
+<text x="580" y="123" font-size="18" fill="#665677">Six measured covariates used for matching</text>
+<g fill="none" stroke-width="2.2"><path d="M101 206 Q109.4 301 125 375" stroke="#8171a4" stroke-opacity="0.56" marker-end="url(#gray)"/><path d="M119 206 Q373.1 275 845 375" stroke="#4f8b91" stroke-opacity="0.56" marker-end="url(#teal)"/>
+<path d="M289 206 Q244.89999999999998 301 163 375" stroke="#8171a4" stroke-opacity="0.56" marker-end="url(#gray)"/><path d="M307 206 Q508.59999999999997 275 883 375" stroke="#4f8b91" stroke-opacity="0.56" marker-end="url(#teal)"/>
+<path d="M477 206 Q380.4 301 201 375" stroke="#8171a4" stroke-opacity="0.56" marker-end="url(#gray)"/><path d="M495 206 Q644.0999999999999 275 921 375" stroke="#4f8b91" stroke-opacity="0.56" marker-end="url(#teal)"/>
+<path d="M665 206 Q515.9 301 239 375" stroke="#8171a4" stroke-opacity="0.56" marker-end="url(#gray)"/><path d="M683 206 Q779.5999999999999 275 959 375" stroke="#4f8b91" stroke-opacity="0.56" marker-end="url(#teal)"/>
+<path d="M853 206 Q651.4000000000001 301 277 375" stroke="#8171a4" stroke-opacity="0.56" marker-end="url(#gray)"/><path d="M871 206 Q915.0999999999999 275 997 375" stroke="#4f8b91" stroke-opacity="0.56" marker-end="url(#teal)"/>
+<path d="M1041 206 Q786.9 301 315 375" stroke="#a86a20" stroke-opacity="0.88" marker-end="url(#gold)"/><path d="M1059 206 Q1050.6 275 1035 375" stroke="#a86a20" stroke-opacity="0.88" marker-end="url(#gold)"/></g>
+<rect x="28" y="145" width="164" height="61" rx="13" fill="#eee8fa" stroke="#d7c9ec"/><text x="110" y="183" font-size="19" font-weight="700" fill="#352a48">Age</text>
+<rect x="216" y="145" width="164" height="61" rx="13" fill="#eee8fa" stroke="#d7c9ec"/><text x="298" y="183" font-size="19" font-weight="700" fill="#352a48">Sex</text>
+<rect x="404" y="145" width="164" height="61" rx="13" fill="#eee8fa" stroke="#d7c9ec"/><text x="486" y="183" font-size="17" font-weight="700" fill="#352a48">Race/ethnicity</text>
+<rect x="592" y="145" width="164" height="61" rx="13" fill="#eee8fa" stroke="#d7c9ec"/><text x="674" y="183" font-size="19" font-weight="700" fill="#352a48">Education</text>
+<rect x="780" y="145" width="164" height="61" rx="13" fill="#eee8fa" stroke="#d7c9ec"/><text x="862" y="183" font-size="19" font-weight="700" fill="#352a48">Birthplace</text>
+<rect x="968" y="145" width="164" height="61" rx="13" fill="#fff0cc" stroke="#d8a755"/><text x="1050" y="171" font-size="24" font-weight="700" fill="#754910">PIR</text><text x="1050" y="192" font-size="12" fill="#754910">Income-to-poverty ratio</text>
+<rect x="57" y="376" width="320" height="78" rx="16" fill="#fff" stroke="#cbbcde"/>
+<rect x="783" y="376" width="320" height="78" rx="16" fill="#fff" stroke="#cbbcde"/>
+<text x="217" y="411" font-size="23" font-weight="700" fill="#322744">Recreational activity</text>
+<text x="217" y="437" font-size="16" fill="#554666">Self-reported</text>
+<text x="943" y="411" font-size="23" font-weight="700" fill="#322744">Body mass index</text>
+<text x="943" y="437" font-size="16" fill="#554666">Main outcome</text>
+<path d="M380 420H780" stroke="#7947ae" stroke-width="3" stroke-dasharray="7 6" fill="none" marker-end="url(#purple)"/>
+<text x="580" y="405" font-size="17" fill="#7141ac">Hypothesized link</text>
+<rect x="57" y="489" width="1046" height="112" rx="16" fill="#fff3d5" stroke="#e1bb72"/>
+<rect x="57" y="503" width="7" height="84" rx="3" fill="#d48a34"/>
+<text x="85" y="525" text-anchor="start" font-size="23" font-weight="700" fill="#754910">Why missing PIR matters: 451 of 5,319 adults (8.5%)</text>
+<text x="85" y="558" text-anchor="start" font-size="18" fill="#644b26">PIR helps match adults by income. Its missing values exclude some adults from complete-case matching.</text>
+<text x="85" y="585" text-anchor="start" font-size="18" fill="#644b26">We imputed eligible missing PIR values and matched again to see whether the BMI comparison changed.</text>
+<text x="580" y="641" font-size="17" fill="#554666">Arrows show assumptions. The cross-sectional comparison cannot establish causal direction.</text>
+</g></svg>

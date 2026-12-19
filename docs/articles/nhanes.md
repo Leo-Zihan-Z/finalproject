@@ -18,6 +18,8 @@ than inactive adults (95% confidence interval for active minus inactive,
 −1.04 to +0.68 mm Hg). Exploratory spline models suggested that the
 BMI–SBP relationship varied by activity group.
 
+![Hypothesized relationships for the activity–BMI comparison. Matching uses six measured covariates. Missing PIR is handled in a separate impute-and-rematch analysis.](figures/nhanes-matching-dag.svg){#fig-matching-dag fig-alt="Six covariates each point to recreational activity and BMI. PIR is highlighted because it is missing for 451 of 5,319 adults, and eligible missing values are imputed before rematching." width="100%"}
+
 ![Example matched sets, not observed participants. Each set contains both groups, but the ratio of active to inactive adults can vary by set.](figures/nhanes-matching-schematic.svg){fig-alt="Full matching illustrates one active and three inactive adults in one matched set, and two active and one inactive adult in another. Then compare BMI using the matched weights." width="100%"}
 
 ## Research question, data, and study population

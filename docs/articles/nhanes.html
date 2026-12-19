@@ -77,6 +77,10 @@
 </h2>
 <p>We examined recreational physical activity, body mass index (BMI), and systolic blood pressure (SBP) among 5,319 adults in the 2011–2012 National Health and Nutrition Examination Survey (NHANES). Before imputation, adults reporting recreational activity had a mean BMI 1.23 kg/m² lower than their matched inactive comparison group. We imputed the family income-to-poverty ratio (PIR), defined as family income divided by the applicable federal poverty guideline. After re-matching, active adults still had lower mean BMI in all 12 completed datasets, with differences of −1.07 to −0.73 kg/m² (mean −0.95). After adjustment for measured characteristics, active adults had a mean SBP 0.18 mm Hg lower than inactive adults (95% confidence interval for active minus inactive, −1.04 to +0.68 mm Hg). Exploratory spline models suggested that the BMI–SBP relationship varied by activity group.</p>
 </section>
+<figure class="figure d-block mb-4" id="matching-dag">
+  <img src="figures/nhanes-matching-dag.svg" class="figure-img img-fluid" width="1160" height="672" alt="Six covariates each point to recreational activity and BMI. PIR is highlighted because it is missing for 451 of 5,319 adults, and eligible missing values are imputed before rematching.">
+  <figcaption class="figure-caption">Hypothesized relationships for the activity–BMI comparison. Matching uses six measured covariates. Missing PIR is handled in a separate impute-and-rematch analysis.</figcaption>
+</figure>
 <figure class="figure d-block mb-4" id="matching-schematic">
   <img src="figures/nhanes-matching-schematic.svg" class="figure-img img-fluid" width="720" height="326" alt="Full matching illustrates one active and three inactive adults in one matched set, and two active and one inactive adult in another. Then compare BMI using the matched weights.">
   <figcaption class="figure-caption">Example matched sets, not observed participants. Each set contains both groups, but the ratio of active to inactive adults can vary by set.</figcaption>
