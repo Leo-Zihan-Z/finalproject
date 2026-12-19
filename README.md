@@ -6,7 +6,7 @@
 
 - [Vignette 2: Matching States on Historical Trends to Predict Homicide Mortality](https://leo-zihan-z.github.io/finalproject/articles/gunleg.html)
 
-  ![Historical trends identify a comparison state whose observed rate helps predict the target state’s rate.](docs/articles/figures/gunleg-method-schematic.svg)
+  ![Historical trends identify a comparison state whose observed rate helps predict the target state’s rate.](docs/articles/figures/gunleg-prediction-home.svg)
 
 
 For my BST260 project, I used the original CDC NHANES 2011–2012 files to ask how BMI differs between adults who report moderate or vigorous recreational activity and similar adults who report neither. I used full matching to make the groups more comparable, then checked whether the result changed when I used direct matching or filled in missing values for the family income-to-poverty ratio (PIR). PIR measures family income relative to the federal poverty guideline and serves as an indicator of socioeconomic status (SES).

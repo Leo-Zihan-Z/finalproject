@@ -6,7 +6,7 @@
 
 - [Vignette 2: Matching States on Historical Trends to Predict Homicide Mortality](https://leo-zihan-z.github.io/finalproject/articles/gunleg.html)
 
-  ![Historical trends identify a comparison state whose observed rate helps predict the target state’s rate.](articles/figures/gunleg-method-schematic.svg)
+  ![Historical trends identify a comparison state whose observed rate helps predict the target state’s rate.](articles/figures/gunleg-prediction-home.svg)
 
 
 For my BST260 project, I used the original CDC NHANES 2011–2012 files to

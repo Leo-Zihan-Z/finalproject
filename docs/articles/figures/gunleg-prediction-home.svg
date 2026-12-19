@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="550" viewBox="0 0 720 550" role="img" aria-labelledby="title desc">
+<title id="title">When two states move together</title>
+<desc id="desc">Illustration, not observed data. The comparison and target states have similar historical changes in homicide rates. In the prediction year, the comparison state’s observed rate rises. Subtracting the historical gap from that rate gives the target state’s predicted rate, shown as a gold ring.</desc>
+<defs>
+  <linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#222143"/><stop offset="1" stop-color="#101e33"/></linearGradient>
+  <linearGradient id="beam" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fbd480" stop-opacity=".19"/><stop offset="1" stop-color="#fbd480" stop-opacity=".035"/></linearGradient>
+  <linearGradient id="between" x2="1" y2="0" gradientUnits="objectBoundingBox"><stop stop-color="#9c8eea" stop-opacity=".07"/><stop offset="1" stop-color="#baaeff" stop-opacity=".26"/></linearGradient>
+  <radialGradient id="spot"><stop stop-color="#ffcc6f" stop-opacity=".58"/><stop offset="1" stop-color="#ffcc6f" stop-opacity="0"/></radialGradient>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d5c9ff" opacity=".23"/></pattern>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M1 1l4.5 2.5L1 6" fill="none" stroke="#fad78a" stroke-width="1.2"/></marker>
+</defs>
+<rect x="1" y="1" width="718" height="548" rx="23" fill="url(#bg)" stroke="#3a4260"/>
+<path d="M501 1h195a23 23 0 0 1 23 23v134H589Z" fill="url(#dots)"/>
+<g font-family="system-ui,-apple-system,sans-serif">
+  <text x="36" y="40" fill="#82ead6" font-size="15" font-weight="750" letter-spacing="2.1">PREDICTING HOMICIDE MORTALITY</text>
+  <text x="35" y="88" fill="#fff" font-size="40" font-weight="760">When two states move together</text>
+  <text x="36" y="120" fill="#d6d7ef" font-size="20">Similar past trends can help predict a missing year.</text>
+  <rect x="32" y="150" width="656" height="322" rx="17" fill="#141b32" stroke="#45506b"/>
+  <rect x="502" y="153" width="183" height="316" rx="14" fill="url(#beam)"/>
+  <text x="53" y="184" fill="#d5d9eb" font-size="18" font-weight="700">Training years</text>
+  <text x="519" y="184" fill="#ffe1a4" font-size="18" font-weight="700">Prediction year</text>
+  <path d="M55 230H665 M55 284H665 M55 338H665 M55 392H665 M55 447H665" stroke="#96a5c1" stroke-opacity=".22" stroke-dasharray="3 7"/>
+  <path d="M502 199v248" stroke="#f1d397" opacity=".4" stroke-dasharray="4 6"/>
+  <path d="M77 292L187 314L287 257L401 283L467 266V370L401 387L287 361L187 418L77 396Z" fill="url(#between)"/>
+  <path d="M77 292L187 314L287 257L401 283L467 266L609 220" fill="none" stroke="#70ecd1" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M77 396L187 418L287 361L401 387L467 370" fill="none" stroke="#b8a6ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M467 370L609 324" fill="none" stroke="#fbd581" stroke-width="4" stroke-dasharray="7 9" stroke-linecap="round"/>
+  <g fill="#70ecd1"><circle cx="77" cy="292" r="4"/><circle cx="187" cy="314" r="4"/><circle cx="287" cy="257" r="4"/><circle cx="401" cy="283" r="4"/><circle cx="467" cy="266" r="4"/><circle cx="609" cy="220" r="7"/></g>
+  <g fill="#b8a6ff"><circle cx="77" cy="396" r="4"/><circle cx="187" cy="418" r="4"/><circle cx="287" cy="361" r="4"/><circle cx="401" cy="387" r="4"/><circle cx="467" cy="370" r="4"/></g>
+  <text x="66" y="265" fill="#92f2df" font-size="19" font-weight="700" paint-order="stroke" stroke="#141b32" stroke-width="4">Comparison state</text>
+  <text x="65" y="440" fill="#ccbfff" font-size="19" font-weight="700" paint-order="stroke" stroke="#141b32" stroke-width="4">Target state</text>
+  <path d="M293 267v84m-5-84h10m-10 84h10" fill="none" stroke="#e0d9fb" stroke-width="1.5" opacity=".9"/>
+  <text x="309" y="329" fill="#e8e0fc" font-size="18" font-weight="650">Historical gap</text>
+  <circle cx="609" cy="324" r="39" fill="url(#spot)"/>
+  <path d="M609 233v75" fill="none" stroke="#fad78a" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="597" y="259" text-anchor="end" fill="#ffe6af" font-size="15" font-weight="650">Apply that</text>
+  <text x="597" y="278" text-anchor="end" fill="#ffe6af" font-size="15" font-weight="650">same gap</text>
+  <circle cx="609" cy="324" r="10" fill="#1b2540" stroke="#ffdc91" stroke-width="3"/>
+  <circle cx="609" cy="324" r="3.3" fill="#ffdc91"/>
+  <text x="609" y="365" text-anchor="middle" fill="#ffe7b3" font-size="17" font-weight="750">Predicted rate</text>
+  <rect x="33" y="491" width="654" height="39" rx="10" fill="#ffffff" fill-opacity=".075"/>
+  <text x="360" y="516" text-anchor="middle" fill="#e2e3f5" font-size="16">Illustration only · Homicide mortality rates are hypothetical</text>
+</g>
+</svg>
