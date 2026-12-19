@@ -14,7 +14,7 @@ ask how BMI differs between adults who report moderate or vigorous
 recreational activity and similar adults who report neither. I used full
 matching to make the groups more comparable, then checked whether the
 result changed when I used direct matching or filled in missing values
-for the family income-to-poverty ratio (PIR).
+for the family income-to-poverty ratio (PIR). PIR measures family income relative to the federal poverty guideline and serves as an indicator of socioeconomic status (SES).
 
 In the main complete-case analysis, the largest absolute standardized
 difference in the measured background variables fell from 0.556 before
